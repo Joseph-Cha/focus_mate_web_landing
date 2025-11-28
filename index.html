@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Focus Mate - AI 작업 우선순위</title>
+    <meta name="description" content="5초만 숨을 참으면 시작할 수 있어요. 하기 싫은 일도 쉽게. Focus Mate의 5초 마법을 경험하세요.">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        /* Focus ring for accessibility */
+        .focus-ring:focus {
+            outline: 2px solid #3B82F6;
+            outline-offset: 2px;
+        }
+
+        /* Progress indicator */
+        .progress-bar {
+            transition: width 0.3s ease-out;
+        }
+
+        /* Ritual Animations */
+        .breath-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.6) 0%, rgba(147, 51, 234, 0.4) 50%, transparent 70%);
+            animation: breathe 2s ease-in-out;
+            box-shadow: 0 0 60px rgba(59, 130, 246, 0.8), 0 0 120px rgba(147, 51, 234, 0.6);
+        }
+
+        @keyframes breathe {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: scale(4);
+                opacity: 0.8;
+            }
+        }
+
+        .breath-circle.shrink {
+            animation: breatheShrink 12s linear forwards;
+        }
+
+        @keyframes breatheShrink {
+            0% {
+                transform: scale(4);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(0.5);
+                opacity: 0.3;
+            }
+        }
+
+        /* Countdown Number Animation */
+        .countdown-number {
+            animation: countdownPulse 1s ease-in-out;
+        }
+
+        @keyframes countdownPulse {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Explosion Text Animation */
+        .explosion-text {
+            animation: explode 0.8s ease-out;
+            color: #10b981;
+            text-shadow: 0 0 20px rgba(16, 185, 129, 0.8);
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Explosion Particles */
+        .particle {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(16, 185, 129, 1) 0%, rgba(52, 211, 153, 0.8) 50%, transparent 100%);
+            animation: particleExplode 1s ease-out forwards;
+        }
+
+        .particle-1 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0s;
+        }
+
+        .particle-2 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.05s;
+        }
+
+        .particle-3 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.1s;
+        }
+
+        .particle-4 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.15s;
+        }
+
+        .particle-5 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.2s;
+        }
+
+        .particle-6 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.25s;
+        }
+
+        .particle-7 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.3s;
+        }
+
+        .particle-8 {
+            top: 50%;
+            left: 50%;
+            animation-delay: 0.35s;
+        }
+
+        @keyframes particleExplode {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .particle-1 {
+            --tx: -150px;
+            --ty: -150px;
+        }
+
+        .particle-2 {
+            --tx: 150px;
+            --ty: -150px;
+        }
+
+        .particle-3 {
+            --tx: -150px;
+            --ty: 150px;
+        }
+
+        .particle-4 {
+            --tx: 150px;
+            --ty: 150px;
+        }
+
+        .particle-5 {
+            --tx: -200px;
+            --ty: 0px;
+        }
+
+        .particle-6 {
+            --tx: 200px;
+            --ty: 0px;
+        }
+
+        .particle-7 {
+            --tx: 0px;
+            --ty: -200px;
+        }
+
+        .particle-8 {
+            --tx: 0px;
+            --ty: 200px;
+        }
+
+        /* Hamburger Menu Slide Animation (Phase 4) */
+        .hamburger-panel {
+            transform: translateX(100%);
+        }
+
+        #hamburgerMenu:not(.hidden) .hamburger-panel {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 min-h-screen">
+    <!-- Landing Page -->
+    <div id="landingPage" class="min-h-screen">
+        <!-- Hero Section -->
+        <div
+            class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-500 min-h-screen flex items-center justify-center px-4">
+            <div class="max-w-4xl mx-auto text-center text-white">
+                <div class="text-6xl md:text-8xl mb-6 animate-fadeIn">🎯</div>
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 animate-fadeIn">
+                    5초만 숨을 참으면<br>시작할 수 있어요
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100 animate-fadeIn">
+                    하기 싫은 일도 쉽게.<br>Focus Mate의 5초 마법을 경험하세요.
+                </p>
+                <button onclick="startApp()"
+                    class="bg-white text-purple-600 px-8 py-4 rounded-full text-xl font-bold hover:bg-gray-100 transition-all transform hover:scale-105 shadow-2xl animate-fadeIn focus-ring">
+                    🫁 지금 시작하기
+                </button>
+
+                <!-- Scroll Down Indicator -->
+                <div class="mt-16 animate-bounce">
+                    <p class="text-sm text-blue-100 mb-2">더 알아보기</p>
+                    <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="bg-white py-20 px-4">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 text-gray-900">왜 Focus Mate인가요?</h2>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <!-- Feature 1 -->
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🫁</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-900">5초 실행 리추얼</h3>
+                        <p class="text-gray-600">
+                            망설이는 30분을 5초로.<br>
+                            숨을 참으며 카운트다운하면<br>
+                            생각할 틈 없이 바로 시작!
+                        </p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🤖</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-900">AI 작업 분석</h3>
+                        <p class="text-gray-600">
+                            큰 목표를 15-25분 단위로 쪼개고,<br>
+                            에너지 레벨에 맞춰<br>
+                            최적의 순서를 추천해드려요.
+                        </p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="text-center">
+                        <div class="text-5xl mb-4">🎭</div>
+                        <h3 class="text-2xl font-bold mb-4 text-gray-900">정체성 기반 동기부여</h3>
+                        <p class="text-gray-600">
+                            "나는 꾸준한 사람이다"<br>
+                            정체성을 정의하면,<br>
+                            행동이 자연스럽게 따라옵니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Section -->
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 py-20 px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-4xl font-bold text-center mb-16 text-gray-900">어떻게 작동하나요?</h2>
+                <div class="space-y-8">
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                            1
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900">목표 입력 & AI 분석</h3>
+                            <p class="text-gray-600 text-lg">
+                                오늘 꼭 끝내야 할 일을 입력하면, AI가 15-25분 단위의 작은 작업으로 나눠드려요.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                            2
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900">5초 리추얼 실행</h3>
+                            <p class="text-gray-600 text-lg">
+                                숨을 깊게 들이마시고 → 5초 카운트다운 → 0초에 내쉬며 즉시 시작!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-6">
+                        <div
+                            class="flex-shrink-0 w-12 h-12 bg-pink-600 text-white rounded-full flex items-center justify-center text-xl font-bold">
+                            3
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold mb-2 text-gray-900">집중 타이머 & 완료</h3>
+                            <p class="text-gray-600 text-lg">
+                                타이머가 자동으로 시작되고, 완료하면 다음 작업으로 자동 이동해요.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center mt-16">
+                    <button onclick="startApp()"
+                        class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-10 py-5 rounded-full text-2xl font-bold hover:shadow-2xl transition-all transform hover:scale-105 focus-ring">
+                        🚀 무료로 시작하기
+                    </button>
+                    <p class="text-gray-500 mt-4 text-sm">별도 가입 없이 바로 사용 가능</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-client.js"></script>
+
+    <!-- Start App Function -->
+    <script>
+        // Focus Mate 앱 URL
+        const FOCUS_MATE_APP_URL = 'https://focus-mate-web.netlify.app/';
+
+        // Start app function
+        function startApp() {
+            window.location.href = FOCUS_MATE_APP_URL;
+        }
+    </script>
+</body>
+
+</html>
